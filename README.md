@@ -1,10 +1,10 @@
 # planb-ai-market
 
-Fabbox 插件市场索引。这里**不存放插件源码**，只存放：
+Sentu AI 插件市场索引。这里**不存放插件源码**，只存放：
 
 - `plugins.json`：收录哪些插件仓库；
 - `index.json`：由 GitHub Releases 自动生成的市场索引；
-- GitHub Pages：给 Fabbox 客户端读取索引。
+- GitHub Pages：给 Sentu AI 客户端读取索引。
 
 客户端只需要一个地址：
 
@@ -20,7 +20,7 @@ https://lvright.github.io/planb-ai-market/index.json
   → 创建 GitHub Release
   → 本仓库 Actions 聚合各仓库 Release
   → 生成 index.json 并部署 GitHub Pages
-  → Fabbox 刷新市场，安装 / 更新 / 回滚
+  → Sentu AI 刷新市场，安装 / 更新 / 回滚
 ```
 
 ## 收录一个插件
@@ -34,7 +34,7 @@ https://lvright.github.io/planb-ai-market/index.json
 ```json
 {
   "plugins": [
-    { "repo": "lvright/fabbox-plugin-example", "id": "fabbox-example" }
+    { "repo": "lvright/planb-ai-plugin-example", "id": "planb-example" }
   ]
 }
 ```
@@ -70,7 +70,7 @@ export GITHUB_TOKEN=ghp_xxx
 node scripts/build-index.mjs \
   --config plugins.json \
   --out public/index.json \
-  --name "Fabbox 插件市场"
+  --name "Sentu AI 插件市场"
 ```
 
 检查结果：
@@ -102,8 +102,8 @@ cat public/index.json
 
 ## 约束
 
-- 插件仓库必须**公开**：Fabbox 当前不携带 GitHub token 下载 Release；
-- 单个插件包建议小于 50 MB，Fabbox 上限 128 MB；
+- 插件仓库必须**公开**：Sentu AI 当前不携带 GitHub token 下载 Release；
+- 单个插件包建议小于 50 MB，Sentu AI 上限 128 MB；
 - Release 的 tag 不要复用，资产不要原地替换；
 - 市场信任 GitHub 仓库与 Release 的发布权限，不在索引层做代码签名；
 - 如果某个仓库的 Release 读不到，构建会失败并保留上一版 Pages 索引。
