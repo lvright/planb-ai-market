@@ -1,5 +1,7 @@
 {
   "plugins": [
-    { "repo": "lvright/planb-ai-plugins" }
+    {
+      "repo": "lvright/fabbox-plugins"
+    }
   ]
 }
