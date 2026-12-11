@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 从 GitHub Releases 生成 Fabbox 市场索引（fabbox-market/v1）。
+/* 从 GitHub Releases 生成 Sentu AI 市场索引（planb-ai-market/v1）。
  *
  * 每个插件仓库的每个 Release 需要附带 market-entry.json（由插件发布工作流生成）。
  * 用法：
@@ -8,7 +8,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const SCHEMA = 'fabbox-market/v1'
+const SCHEMA = 'planb-ai-market/v1'
 const DEFAULT_API = 'https://api.github.com'
 
 function arg(name, fallback = '') {
@@ -94,7 +94,7 @@ async function githubJson(api, token, url, what) {
     headers: {
       accept: 'application/vnd.github+json',
       'x-github-api-version': '2022-11-28',
-      'user-agent': 'fabbox-market',
+      'user-agent': 'planb-ai-market',
       ...(token ? { authorization: 'Bearer ' + token } : {}),
     },
     signal: AbortSignal.timeout(20_000),
@@ -107,7 +107,7 @@ async function downloadJson(url, token) {
   const response = await fetch(url, {
     headers: {
       accept: 'application/json',
-      'user-agent': 'fabbox-market',
+      'user-agent': 'planb-ai-market',
       ...(token ? { authorization: 'Bearer ' + token } : {}),
     },
     signal: AbortSignal.timeout(20_000),
@@ -120,7 +120,7 @@ const configFile = path.resolve(arg('config', 'plugins.json'))
 const outFile = path.resolve(arg('out', 'public/index.json'))
 const api = (arg('api', process.env.GITHUB_API || DEFAULT_API)).replace(/\/$/, '')
 const token = arg('token', process.env.GITHUB_TOKEN || '')
-const marketName = arg('name', 'Fabbox 插件市场')
+const marketName = arg('name', 'Sentu AI 插件市场')
 const includePrerelease = process.argv.includes('--include-prerelease')
 
 if (!fs.existsSync(configFile)) fail('配置文件不存在：' + configFile)
