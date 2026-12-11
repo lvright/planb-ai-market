@@ -1,4 +1,4 @@
-# fabbox-market
+# planb-ai-market
 
 Fabbox 插件市场索引。这里**不存放插件源码**，只存放：
 
@@ -9,7 +9,7 @@ Fabbox 插件市场索引。这里**不存放插件源码**，只存放：
 客户端只需要一个地址：
 
 ```text
-https://lvright.github.io/fabbox-market/index.json
+https://lvright.github.io/planb-ai-market/index.json
 ```
 
 ## 工作方式
@@ -94,7 +94,7 @@ cat public/index.json
 
 插件仓库的 Release 工作流末尾有一段可选的 `Notify market`：
 
-- 在插件仓库配置仓库变量 `MARKET_REPO=lvright/fabbox-market`；
+- 在插件仓库配置仓库变量 `MARKET_REPO=lvright/planb-ai-market`；
 - 配置 secret `MARKET_DISPATCH_TOKEN`（对市场仓库有 contents: write 的 fine-grained token 或 PAT）；
 - 插件 Release 后会立即触发市场聚合。
 
