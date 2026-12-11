@@ -12,6 +12,8 @@ Sentu AI 插件市场索引。这里**不存放插件源码**，只存放：
 https://lvright.github.io/planb-ai-market/index.json
 ```
 
+> 迁移期说明：`plugins.json` 当前登记 `lvright/fabbox-plugins`（已有 Release）；`lvright/planb-ai-plugins` 发布首个 Release 后，把 `plugins.json` 切回该仓库并重新运行工作流即可。
+
 ## 工作方式
 
 ```text
