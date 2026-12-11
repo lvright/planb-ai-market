@@ -1,5 +1,5 @@
 {
-  "schema": "fabbox-market/v1",
-  "name": "Fabbox 插件市场",
+  "schema": "planb-ai-market/v1",
+  "name": "Sentu AI 插件市场",
   "plugins": []
 }
