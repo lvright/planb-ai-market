@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 从 GitHub Releases 生成 Sentu AI 市场索引（planb-ai-market/v1）。
+/* 从 GitHub Releases 生成 iuniva 市场索引（planb-ai-market/v1）。
  *
  * 每个插件仓库的每个 Release 需要附带 market-entry.json（由插件发布工作流生成）。
  * 用法：
@@ -120,7 +120,7 @@ const configFile = path.resolve(arg('config', 'plugins.json'))
 const outFile = path.resolve(arg('out', 'public/index.json'))
 const api = (arg('api', process.env.GITHUB_API || DEFAULT_API)).replace(/\/$/, '')
 const token = arg('token', process.env.GITHUB_TOKEN || '')
-const marketName = arg('name', 'Sentu AI 插件市场')
+const marketName = arg('name', 'iuniva 插件市场')
 const includePrerelease = process.argv.includes('--include-prerelease')
 
 if (!fs.existsSync(configFile)) fail('配置文件不存在：' + configFile)
