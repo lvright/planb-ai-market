@@ -45,6 +45,21 @@ https://lvright.github.io/planb-ai-market/index.json
 
 3. 推送后打开 Actions → **Build market index** → Run workflow。
 
+## 排除插件
+
+不再进入市场的插件在 `plugins.json` 的 `exclude` 中列出其 id；Release 保留，但不会写入索引：
+
+```json
+{
+  "exclude": ["fabbox-cnc-sim"],
+  "plugins": [
+    { "repo": "lvright/fabbox-plugins" }
+  ]
+}
+```
+
+修改后重新运行 **Build market index** 工作流，Pages 索引即刷新。
+
 ## 插件发布
 
 在插件仓库：
