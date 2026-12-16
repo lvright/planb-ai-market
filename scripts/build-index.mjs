@@ -126,6 +126,13 @@ const includePrerelease = process.argv.includes('--include-prerelease')
 if (!fs.existsSync(configFile)) fail('配置文件不存在：' + configFile)
 const config = readJson(configFile)
 if (!config || !Array.isArray(config.plugins)) fail('plugins.json 需要 plugins 数组')
+if (config.exclude !== undefined && !Array.isArray(config.exclude)) fail('plugins.json 的 exclude 需要数组')
+const excluded = new Set()
+for (const item of config.exclude ?? []) {
+  const id = text(item)
+  if (!/^[A-Za-z0-9._-]{1,64}$/.test(id)) fail('plugins.json 的 exclude 存在无效插件 id：' + id)
+  excluded.add(id)
+}
 if (!token) console.warn('build-index: 未提供 GITHUB_TOKEN，将使用匿名限流（60 次/小时）')
 
 const byId = new Map()
@@ -154,6 +161,10 @@ for (const item of config.plugins) {
       fail(repo + '@' + (release.tag_name || '?') + '：' + String(error instanceof Error ? error.message : error))
     }
     if (expectedId && entry.id !== expectedId) fail(repo + '：market-entry.json 的 id 为 ' + entry.id + '，配置要求 ' + expectedId)
+    if (excluded.has(entry.id)) {
+      console.log('  skip ' + entry.id + '：' + (release.tag_name || '?') + '（plugins.json exclude）')
+      continue
+    }
     const tagVersion = String(release.tag_name || '').match(/-v(.+)$/)?.[1] ?? String(release.tag_name || '').replace(/^v/, '')
     if (tagVersion && tagVersion !== entry.version) {
       console.warn('build-index: ' + repo + ' 的 tag ' + release.tag_name + ' 与版本 ' + entry.version + ' 不一致')
