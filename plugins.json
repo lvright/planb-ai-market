@@ -1,8 +1,7 @@
 {
-  "exclude": ["fabbox-cnc-sim"],
   "plugins": [
     {
-      "repo": "lvright/fabbox-plugins"
+      "repo": "lvright/planb-ai-plugins"
     }
   ]
 }
